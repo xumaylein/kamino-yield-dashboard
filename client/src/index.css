@@ -1,0 +1,207 @@
+/* 
+ * DESIGN PHILOSOPHY: Dark Finance Terminal
+ * Movement: Bloomberg Terminal meets Web3
+ * Colors: Deep space black + Kamino teal (#00D4AA)
+ * Fonts: Space Grotesk (display) + JetBrains Mono (data)
+ * Layout: Left sidebar + right multi-column data panels
+ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Kamino brand colors */
+  --color-kamino: #00D4AA;
+  --color-kamino-dim: rgba(0, 212, 170, 0.15);
+  --color-kamino-border: rgba(0, 212, 170, 0.3);
+  --color-positive: #00E676;
+  --color-negative: #FF5252;
+  --color-warning: #FFB74D;
+}
+
+:root {
+  --radius: 0.4rem;
+  --background: oklch(0.09 0.01 220);
+  --foreground: oklch(0.92 0.01 200);
+  --card: oklch(0.12 0.012 220);
+  --card-foreground: oklch(0.92 0.01 200);
+  --popover: oklch(0.12 0.012 220);
+  --popover-foreground: oklch(0.92 0.01 200);
+  --primary: oklch(0.72 0.15 175);
+  --primary-foreground: oklch(0.09 0.01 220);
+  --secondary: oklch(0.16 0.012 220);
+  --secondary-foreground: oklch(0.75 0.01 200);
+  --muted: oklch(0.14 0.01 220);
+  --muted-foreground: oklch(0.55 0.01 200);
+  --accent: oklch(0.72 0.15 175);
+  --accent-foreground: oklch(0.09 0.01 220);
+  --destructive: oklch(0.65 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.22 0.015 220);
+  --input: oklch(0.18 0.012 220);
+  --ring: oklch(0.72 0.15 175);
+  --chart-1: oklch(0.72 0.15 175);
+  --chart-2: oklch(0.60 0.12 175);
+  --chart-3: oklch(0.50 0.10 175);
+  --chart-4: oklch(0.40 0.08 175);
+  --chart-5: oklch(0.30 0.06 175);
+  --sidebar: oklch(0.10 0.012 220);
+  --sidebar-foreground: oklch(0.85 0.01 200);
+  --sidebar-primary: oklch(0.72 0.15 175);
+  --sidebar-primary-foreground: oklch(0.09 0.01 220);
+  --sidebar-accent: oklch(0.15 0.012 220);
+  --sidebar-accent-foreground: oklch(0.85 0.01 200);
+  --sidebar-border: oklch(0.20 0.015 220);
+  --sidebar-ring: oklch(0.72 0.15 175);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1440px;
+    }
+  }
+
+  /* Kamino terminal card */
+  .terminal-card {
+    background: oklch(0.12 0.012 220);
+    border: 1px solid oklch(0.22 0.015 220);
+    border-radius: var(--radius);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .terminal-card:hover {
+    border-color: rgba(0, 212, 170, 0.35);
+    box-shadow: 0 0 20px rgba(0, 212, 170, 0.08);
+  }
+
+  /* Kamino teal glow */
+  .kamino-glow {
+    box-shadow: 0 0 20px rgba(0, 212, 170, 0.2), 0 0 40px rgba(0, 212, 170, 0.05);
+  }
+
+  /* Live pulse indicator */
+  .live-pulse {
+    animation: pulse-teal 2s infinite;
+  }
+  @keyframes pulse-teal {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0, 212, 170, 0.4); }
+    50% { opacity: 0.8; box-shadow: 0 0 0 6px rgba(0, 212, 170, 0); }
+  }
+
+  /* Number counter animation */
+  .count-up {
+    animation: count-fade-in 0.8s ease-out;
+  }
+  @keyframes count-fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Scanline overlay */
+  .scanlines::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Positive/negative value colors */
+  .value-positive { color: #00E676; }
+  .value-negative { color: #FF5252; }
+  .value-neutral { color: #FFB74D; }
+
+  /* Teal accent text */
+  .text-kamino { color: #00D4AA; }
+  .bg-kamino { background-color: #00D4AA; }
+  .border-kamino { border-color: rgba(0, 212, 170, 0.4); }
+}
